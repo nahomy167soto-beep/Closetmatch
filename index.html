@@ -1,116 +1,153 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
 
 <head>
-
+<meta charset="UTF-8">
 <title>ClosetMatch</title>
 
 <style>
 
 body{
-font-family: Arial;
-background:#f4f4f4;
-text-align:center;
+margin:0;
+font-family:Arial;
+background:#f2f2f2;
 }
 
-h1{
-color:#e83e8c;
-}
+/* contenedor general */
 
 .container{
+display:flex;
+height:100vh;
+}
+
+/* panel izquierdo */
+
+.catalogo{
+width:40%;
 background:white;
-width:420px;
-margin:auto;
-padding:30px;
-border-radius:10px;
-box-shadow:0 0 10px rgba(0,0,0,0.2);
+padding:20px;
+overflow-y:scroll;
+border-right:1px solid #ddd;
 }
 
-button{
-background:#e83e8c;
-color:white;
-border:none;
-padding:10px 20px;
-font-size:16px;
-border-radius:5px;
-cursor:pointer;
+.catalogo h2{
+margin-top:0;
 }
 
-button:hover{
-background:#c2186a;
-}
-
-select{
+.search{
+width:100%;
 padding:10px;
-font-size:16px;
+margin-bottom:20px;
+}
+
+/* grid de ropa */
+
+.grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:15px;
+}
+
+.item{
+background:#f7f7f7;
+padding:10px;
+text-align:center;
+border-radius:10px;
+cursor:pointer;
+transition:0.2s;
+}
+
+.item:hover{
+transform:scale(1.05);
+}
+
+.item img{
+width:100%;
+}
+
+/* panel derecho */
+
+.preview{
+width:60%;
+display:flex;
+justify-content:center;
+align-items:center;
+background:#eaeaea;
+position:relative;
+}
+
+/* modelo */
+
+.modelo{
+width:300px;
+}
+
+/* ropa encima del modelo */
+
+.overlay{
+position:absolute;
+width:200px;
+top:200px;
 }
 
 </style>
-
 </head>
 
 <body>
 
-<h1>ClosetMatch</h1>
-
 <div class="container">
 
-<p>Sube tu foto</p>
+<!-- PANEL IZQUIERDO -->
 
-<input type="file">
+<div class="catalogo">
 
-<p>Selecciona un color base</p>
+<h2>ClosetMatch</h2>
 
-<select id="color">
+<input class="search" placeholder="Buscar ropa...">
 
-<option value="negro">Negro</option>
-<option value="blanco">Blanco</option>
-<option value="rojo">Rojo</option>
-<option value="azul">Azul</option>
-<option value="beige">Beige</option>
+<div class="grid">
 
-</select>
+<div class="item" onclick="cambiar('top1.png')">
+<img src="https://i.imgur.com/4QfKuz1.png">
+<p>Top negro</p>
+</div>
 
-<br><br>
+<div class="item" onclick="cambiar('top2.png')">
+<img src="https://i.imgur.com/y9MIaCS.png">
+<p>Top cuero</p>
+</div>
 
-<button onclick="generar()">Generar Outfit</button>
+<div class="item" onclick="cambiar('dress.png')">
+<img src="https://i.imgur.com/F5Z8B6K.png">
+<p>Vestido</p>
+</div>
 
-<h3 id="resultado"></h3>
+<div class="item" onclick="cambiar('pants.png')">
+<img src="https://i.imgur.com/L4XKq8R.png">
+<p>Pantalón</p>
+</div>
+
+</div>
+
+</div>
+
+<!-- PANEL DERECHO -->
+
+<div class="preview">
+
+<img class="modelo" src="https://i.imgur.com/5ZQZ7QF.png">
+
+<img id="ropa" class="overlay">
+
+</div>
 
 </div>
 
 <script>
 
-function generar(){
+function cambiar(imagen){
 
-let color=document.getElementById("color").value;
-
-let resultado=document.getElementById("resultado");
-
-if(color=="negro"){
-resultado.innerHTML=
-"Blusa blanca <br> Falda negra <br> Zapatos rojos <br> Bolso negro <br> Accesorios dorados";
-}
-
-else if(color=="blanco"){
-resultado.innerHTML=
-"Blusa blanca <br> Pantalón azul <br> Zapatos beige <br> Bolso marrón <br> Accesorios dorados";
-}
-
-else if(color=="rojo"){
-resultado.innerHTML=
-"Blusa negra <br> Falda roja <br> Zapatos negros <br> Bolso negro <br> Accesorios plateados";
-}
-
-else if(color=="azul"){
-resultado.innerHTML=
-"Blusa blanca <br> Jeans azules <br> Zapatos blancos <br> Bolso gris <br> Accesorios plateados";
-}
-
-else{
-resultado.innerHTML=
-"Blusa crema <br> Pantalón beige <br> Zapatos café <br> Bolso marrón <br> Accesorios dorados";
-}
+document.getElementById("ropa").src=imagen
 
 }
 
